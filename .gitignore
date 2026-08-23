@@ -12,3 +12,6 @@ node_modules
 /IMG_*.jpg
 /Meet Ari.jpg
 /New/
+
+# personal, not part of the website
+email/
