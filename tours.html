@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="canonical" href="https://wavelinksurf.com/tours.html">
 </head>
-<body>
+<body class="tours-page">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -57,28 +57,28 @@
 
 <main id="main" tabindex="-1">
 <!-- PAGE HERO -->
-<section class="pagehero">
+<section class="pagehero tour-hero">
   <div class="pagehero__media"><img class="media-cover" src="assets/img/yew.jpg" alt="A guest riding a wave on a turquoise board while two surfers wait in the lineup" loading="eager"></div>
   <div class="pagehero__inner">
     <div class="container">
       <span class="eyebrow eyebrow--light reveal">Surf Tours</span>
-      <h1 class="h-display pagehero__title reveal" data-d="1">Coastal Surf Tours</h1>
+      <h1 class="h-display pagehero__title reveal" data-d="1">Coastal<br> Surf Tours</h1>
       <p class="tour-tagline reveal" data-d="2"><span>Luxury surf lessons</span><span>Scenic drives</span><span>Endless adventure</span></p>
     </div>
   </div>
 </section>
 
 <!-- STORY -->
-<section class="section">
+<section class="section tour-story">
   <div class="container container--tight">
     <p class="lead reveal">At Wavelink Surf, we noticed that the standard surf lesson lasts just one hour. Between learning pop-ups on the sand and getting comfortable with the basics, students are often left with only 30 minutes in the water, and we never want our guests to feel rushed. We also saw that the waves at a single fixed location are often too big for beginners to learn safely and confidently.</p>
-    <p class="reveal" style="color:var(--ink-70)">That's why we created the Coastal Surf Tour. Our expert surf coaches pick you up at your doorstep and drive you to the ideal beginner-friendly surf spot for that day's conditions. Before each session, your coach will assess your ability level, and we bring a range of surfboards so every guest rides the board that fits them best. Each tour runs about 3.5 hours, giving you time to connect with your coach, take in breathtaking coastal scenery, and experience authentic, hands-on surf culture, all at a relaxed pace.</p>
-    <p class="reveal" style="color:var(--ink-70);margin-bottom:0">Our Coastal Surf Tours are a guest favorite, and several of our clients plan their San Diego trips each year around them. You'll come for the waves, but you'll leave with a new passion, a new friend in the water, and a story you'll be telling for years. Book your tour and discover the San Diego coastline the way surfers know it.</p>
+    <p class="reveal">That's why we created the Coastal Surf Tour. Our expert surf coaches pick you up at your doorstep and drive you to the ideal beginner-friendly surf spot for that day's conditions. Before each session, your coach will assess your ability level, and we bring a range of surfboards so every guest rides the board that fits them best. Each tour runs about 3.5 hours, giving you time to connect with your coach, take in breathtaking coastal scenery, and experience authentic, hands-on surf culture, all at a relaxed pace.</p>
+    <p class="reveal">Our Coastal Surf Tours are a guest favorite, and several of our clients plan their San Diego trips each year around them. You'll come for the waves, but you'll leave with a new passion, a new friend in the water, and a story you'll be telling for years. Book your tour and discover the San Diego coastline the way surfers know it.</p>
   </div>
 </section>
 
 <!-- DETAILS + BOOK -->
-<section class="section section--paper">
+<section class="section section--paper tour-booking">
   <div class="container">
     <div class="tour-book">
       <div class="reveal">
@@ -87,10 +87,10 @@
       </div>
       <div class="reveal" data-d="1">
         <ul class="tour-details">
-          <li><b>Duration:</b> 3.5 hours</li>
-          <li><b>Price:</b> $225 for the first guest<br>$100 for each additional guest</li>
-          <li>Up to 5 guests per tour</li>
-          <li><b>Example:</b> A group of 3 is $425</li>
+          <li><span>Duration</span><b>3.5 hours</b></li>
+          <li class="tour-details__price"><span>Price</span><b>$225 for the first guest<br>$100 for each additional guest</b></li>
+          <li><span>Group size</span><b>Up to 5 guests per tour</b></li>
+          <li><span>Example</span><b>A group of 3 is $425</b></li>
         </ul>
         <button type="button" class="btn btn--primary" data-tour-open>Book Now <span class="arw">&rarr;</span></button>
       </div>
@@ -125,37 +125,55 @@
     </div>
     <div class="modal__body">
       <form id="tour-form">
-        <div class="tour-form__grid">
-          <div class="field"><label for="t-name">Name</label><input id="t-name" name="name" type="text" autocomplete="name" required></div>
-          <div class="field"><label for="t-phone">Phone (optional)</label><input id="t-phone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you"></div>
-          <div class="field"><label for="t-guests">Number of guests</label>
-            <select id="t-guests" name="guests" required>
-              <option value="">Select guests</option>
-              <option value="1">1 guest</option>
-              <option value="2">2 guests</option>
-              <option value="3">3 guests</option>
-              <option value="4">4 guests</option>
-              <option value="5">5 guests</option>
-            </select></div>
-          <div class="field"><label for="t-date">Preferred date</label><input id="t-date" name="date" type="date" required></div>
-          <div class="field"><label for="t-age">Age</label><input id="t-age" name="age" type="number" inputmode="numeric" min="5" max="99" required></div>
-          <div class="field"><label for="t-level">Surfing level</label>
-            <select id="t-level" name="level" required>
-              <option value="">Select your level</option>
-              <option>Never surfed</option>
-              <option>Beginner (a few sessions)</option>
-              <option>Intermediate</option>
-              <option>Advanced</option>
-            </select></div>
-          <div class="field"><label for="t-height">Height</label><input id="t-height" name="height" type="text" placeholder="e.g. 5'8&quot;" required></div>
-          <div class="field"><label for="t-weight">Weight</label><input id="t-weight" name="weight" type="text" placeholder="e.g. 150 lb" required></div>
-        </div>
-        <div class="field"><label for="t-goals">Your goals</label><textarea id="t-goals" name="goals" placeholder="What would you love to get out of your tour?" required></textarea></div>
-        <div class="field"><label for="t-comments">Any additional comments (optional)</label><textarea id="t-comments" name="comments" placeholder="Pickup area, or anything else you'd like us to know."></textarea></div>
-        <p class="tour-estimate" data-tour-estimate aria-live="polite">Select the number of guests to see your estimated total.</p>
+        <fieldset class="tour-trip">
+          <legend class="tour-legend">Your tour</legend>
+          <div class="tour-form__grid tour-form__grid--trip">
+            <div class="field"><label for="t-guests">Number of guests</label>
+              <select id="t-guests" name="guests" required>
+                <option value="">Select guests</option>
+                <option value="1">1 guest</option>
+                <option value="2">2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+              </select></div>
+            <div class="field"><label for="t-date">Preferred date</label><input id="t-date" name="date" type="date" required></div>
+            <div class="field"><label for="t-phone">Contact phone (optional)</label><input id="t-phone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you"></div>
+          </div>
+          <p class="tour-estimate" data-tour-estimate aria-live="polite">Select the number of guests to see your estimated total and add each student's details.</p>
+        </fieldset>
+        <div data-students></div>
         <button type="submit" class="btn btn--primary btn--block">Send Tour Request <span class="arw">&rarr;</span></button>
         <p class="hint">$225 for the first guest, $100 for each additional guest, up to 5 guests.</p>
       </form>
+      <template id="student-tpl">
+        <fieldset class="tour-student">
+          <legend class="tour-legend">Student <span data-n></span></legend>
+          <div class="tour-form__grid">
+            <div class="field"><label data-for="name">Name</label><input data-id="name" type="text" autocomplete="off" required></div>
+            <div class="field"><label data-for="age">Age</label><input data-id="age" type="number" inputmode="numeric" min="5" max="99" required></div>
+            <div class="field" role="group" data-labelledby="h-lbl"><span class="field__label" data-id="h-lbl">Height</span>
+              <div class="unit-row">
+                <input data-id="ft" type="number" inputmode="numeric" min="2" max="7" required data-labelledby="h-lbl ft-u"><span class="unit" data-id="ft-u">ft</span>
+                <input data-id="in" type="number" inputmode="numeric" min="0" max="11" placeholder="0" data-labelledby="h-lbl in-u"><span class="unit" data-id="in-u">in</span>
+              </div></div>
+            <div class="field"><label data-for="weight" data-id="w-lbl">Weight</label>
+              <div class="unit-row">
+                <input data-id="weight" type="number" inputmode="numeric" min="30" max="400" required data-labelledby="w-lbl w-u"><span class="unit" data-id="w-u">lb</span>
+              </div></div>
+            <div class="field field--full"><label data-for="level">Surfing level</label>
+              <select data-id="level" required>
+                <option value="">Select a level</option>
+                <option>Never surfed</option>
+                <option>Beginner (a few sessions)</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+              </select></div>
+          </div>
+          <div class="field"><label data-for="goals">Surfing goals</label><textarea data-id="goals" rows="2" placeholder="What would they love to get out of the tour?" required></textarea></div>
+          <div class="field"><label data-for="comments">Additional comments (optional)</label><textarea data-id="comments" rows="2" placeholder="Injuries, swimming ability, pickup area, anything else."></textarea></div>
+        </fieldset>
+      </template>
       <div class="confirm-msg" data-tour-confirm role="status" tabindex="-1">
         <h3 class="serif" style="font-size:1.4rem;margin:0 0 .4rem">One more step: press Send</h3>
         <p style="margin:0 0 .8rem;color:rgba(250,247,240,.85)">Your email app should now show your Coastal Surf Tour request. Press Send there to submit it, and we'll reply to confirm your date and total.</p>
@@ -167,9 +185,12 @@
 
 <script src="assets/js/main.js"></script>
 <script>
-  /* Coastal Surf Tour request: estimate the total, validate, hand off to email */
+  /* Coastal Surf Tour request.
+     Booking = { guests 1-5, date, phone?, students[guests] }; total = $225 + $100 per extra guest.
+     All five student sections exist from page load; the guest count hides and disables the
+     extras, so their entries survive count changes but are skipped by validation and the email. */
   (function () {
-    var FIRST_GUEST = 225, EXTRA_GUEST = 100;
+    var FIRST_GUEST = 225, EXTRA_GUEST = 100, MAX_GUESTS = 5;
     function tourTotal(guests) { return FIRST_GUEST + EXTRA_GUEST * (guests - 1); }
     function guestsLabel(n) { return n + (n === 1 ? " guest" : " guests"); }
     function isoToday() {
@@ -187,49 +208,94 @@
     var again = done.querySelector("[data-tour-mailto]");
     var estimate = form.querySelector("[data-tour-estimate]");
     var guests = document.getElementById("t-guests");
+    var tpl = document.getElementById("student-tpl");
+    var holder = form.querySelector("[data-students]");
 
-    function showEstimate() {
-      var n = parseInt(guests.value, 10);
+    var students = [];
+    for (var i = 1; i <= MAX_GUESTS; i++) {
+      var fs = tpl.content.firstElementChild.cloneNode(true);
+      var pre = "s" + i + "-";
+      fs.querySelector("[data-n]").textContent = i;
+      fs.querySelectorAll("[data-id]").forEach(function (el) {
+        el.id = pre + el.dataset.id;
+        if (el.matches("input, select, textarea")) el.name = el.id;
+      });
+      fs.querySelectorAll("[data-for]").forEach(function (l) { l.htmlFor = pre + l.dataset.for; });
+      fs.querySelectorAll("[data-labelledby]").forEach(function (el) {
+        el.setAttribute("aria-labelledby", el.dataset.labelledby.split(" ").map(function (k) { return pre + k; }).join(" "));
+      });
+      fs.hidden = fs.disabled = true;
+      holder.appendChild(fs);
+      students.push(fs);
+    }
+
+    function guestCount() { return parseInt(guests.value, 10) || 0; }
+    function syncGuests() {
+      var n = guestCount();
+      students.forEach(function (fs, k) { fs.hidden = fs.disabled = k >= n; });
+      form.querySelectorAll("textarea").forEach(autoGrow);
       estimate.innerHTML = n
         ? "Estimated total: <b>$" + tourTotal(n) + "</b> for " + guestsLabel(n)
-        : "Select the number of guests to see your estimated total.";
+        : "Select the number of guests to see your estimated total and add each student's details.";
     }
-    guests.addEventListener("change", showEstimate);
+    guests.addEventListener("change", syncGuests);
+
+    function autoGrow(t) {
+      if (t.offsetParent === null) return;
+      t.style.height = "auto";
+      t.style.height = t.scrollHeight + (t.offsetHeight - t.clientHeight) + "px";
+    }
+    form.addEventListener("input", function (e) { if (e.target.tagName === "TEXTAREA") autoGrow(e.target); });
 
     function openModal() {
       document.getElementById("t-date").min = isoToday();
       modal.classList.add("open"); document.body.style.overflow = "hidden";
-      document.getElementById("t-name").focus();
+      guests.focus();
     }
     function closeModal() { modal.classList.remove("open"); document.body.style.overflow = ""; }
     document.querySelectorAll("[data-tour-open]").forEach(function (b) { b.addEventListener("click", openModal); });
     modal.querySelectorAll("[data-tour-close]").forEach(function (x) { x.addEventListener("click", closeModal); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
+    function val(name) { var el = form.elements[name]; return el ? String(el.value).trim() : ""; }
+    function student(n) {
+      var p = "s" + n + "-";
+      return {
+        name: val(p + "name"), age: val(p + "age"),
+        height: val(p + "ft") + " ft " + (val(p + "in") || "0") + " in",
+        weight: val(p + "weight") + " lb", level: val(p + "level"),
+        goals: val(p + "goals"), comments: val(p + "comments")
+      };
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var blank = [].filter.call(form.querySelectorAll("[required]"), function (el) { return !el.value.trim(); })[0];
+      // native validation skips disabled (inactive) students; also reject whitespace-only answers
+      var blank = [].filter.call(form.querySelectorAll("[required]"), function (el) { return el.willValidate && !el.value.trim(); })[0];
       if (blank) { blank.value = ""; form.reportValidity(); return; }
-      var d = new FormData(form);
-      function v(k) { return String(d.get(k) || "").trim(); }
-      var n = parseInt(v("guests"), 10);
-      var when = prettyDate(v("date"));
+      var n = guestCount();
+      var when = prettyDate(val("date"));
+      var list = [];
+      for (var k = 1; k <= n; k++) list.push(student(k));
       var breakdown = n === 1 ? "$225 for the first guest" : "$225 first guest + " + (n - 1) + " x $100 additional";
-      var subject = "Coastal Surf Tour request — " + v("name") + " (" + guestsLabel(n) + ", " + when + ")";
-      var body =
-        "New COASTAL SURF TOUR request from the Wavelink website\n" +
-        "----------------------------------------\n\n" +
-        "Name:            " + v("name") + "\n" +
-        "Phone:           " + (v("phone") || "Not provided") + "\n" +
-        "Guests:          " + n + "\n" +
+      var subject = "Coastal Surf Tour request — " + list[0].name + " (" + guestsLabel(n) + ", " + when + ")";
+      var body = "New COASTAL SURF TOUR request from the Wavelink website\n" +
+        "----------------------------------------\n\n";
+      list.forEach(function (s, k) {
+        body += "STUDENT " + (k + 1) + "\n" +
+          "Name:      " + s.name + "\n" +
+          "Age:       " + s.age + "\n" +
+          "Height:    " + s.height + "\n" +
+          "Weight:    " + s.weight + "\n" +
+          "Level:     " + s.level + "\n" +
+          "Goals:     " + s.goals + "\n" +
+          "Comments:  " + (s.comments || "None") + "\n\n";
+      });
+      body += "BOOKING\n" +
         "Preferred date:  " + when + "\n" +
-        "Estimated total: $" + tourTotal(n) + " (" + breakdown + ")\n\n" +
-        "Age:     " + v("age") + "\n" +
-        "Height:  " + v("height") + "\n" +
-        "Weight:  " + v("weight") + "\n" +
-        "Level:   " + v("level") + "\n\n" +
-        "Goals:\n" + v("goals") + "\n\n" +
-        "Additional comments:\n" + (v("comments") || "None") + "\n";
+        "Contact phone:   " + (val("phone") || "Not provided") + "\n" +
+        "Guests:          " + n + "\n" +
+        "Estimated total: $" + tourTotal(n) + " (" + breakdown + ")\n";
       var href = "mailto:ariengel22@icloud.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       again.href = href;
       done.classList.add("show");
