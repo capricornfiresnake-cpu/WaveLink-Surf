@@ -245,10 +245,10 @@ body.header-solid .site-header .icon-btn{color:var(--ink)}
   position:fixed;inset:0;z-index:130;background:#0A0A0A;color:var(--paper);
   transform:translateY(-100%);transition:transform .7s var(--e);
   display:flex;flex-direction:column;padding:var(--gutter);
-  visibility:hidden;
+  visibility:hidden;overflow-y:auto;overscroll-behavior:contain;
 }
 .nav-overlay.open{transform:translateY(0);visibility:visible}
-.nav-overlay__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto}
+.nav-overlay__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(1.5rem,5vh,2.75rem)}
 .nav-overlay__close{background:none;border:0;color:inherit;font-size:2rem;line-height:1;padding:.2rem .5rem}
 .nav-overlay__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.2rem}
 .nav-overlay__list a{
@@ -651,64 +651,51 @@ body.header-solid .site-header .icon-btn{color:var(--ink)}
 .icon-btn[data-cart-open],.drawer{display:none!important}
 
 /* =====================================================================
-   SURF TOURS  (everything below is scoped to tours.html)
+   SURF TOURS  (layout only; type comes from the shared site styles)
    ===================================================================== */
-/* hero: title on two lines so it clears the surfer; frame the rider, not open water */
+/* hero: frame the rider, not open water */
 .tour-hero .pagehero__media img{object-position:62% 45%}
-.tour-hero .pagehero__title{max-width:none;font-weight:500}
-.tour-tagline{margin:1.2rem 0 0;font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:clamp(1.25rem,2.2vw,1.7rem);line-height:1.35;color:rgba(250,247,240,.95)}
+.tour-tagline{margin:1.2rem 0 0;font-family:var(--font-serif);font-style:italic;font-size:clamp(1.2rem,2.2vw,1.65rem);line-height:1.35;color:rgba(250,247,240,.92)}
 .tour-tagline span{display:block}
 @media(max-width:1024px){
   /* tablets and phones: photo on top so no text covers the rider; text on ink below it */
   .tour-hero{display:block;min-height:0;background:var(--ink)}
   .tour-hero .pagehero__media{position:relative;inset:auto;aspect-ratio:3/2}
   .tour-hero .pagehero__media::after{background:linear-gradient(180deg,rgba(9,26,31,.5),rgba(9,26,31,0) 35%)}
-  .tour-hero .pagehero__inner{padding:1.6rem 0 2.2rem}
+  .tour-hero .pagehero__inner{padding:1.5rem 0 1.8rem}
 }
 @media(max-width:700px){.tour-hero .pagehero__media{aspect-ratio:1/1}}
 
-/* story: readable body copy, tight hand-off to the booking block */
-.tour-story{padding-bottom:clamp(2.5rem,5vw,4rem)}
-.tour-story p{font-size:clamp(1rem,.93rem + .35vw,1.125rem);line-height:1.7;font-weight:400;color:var(--ink);max-width:66ch;margin:0 0 1.3em}
-.tour-story p:last-child{margin-bottom:0}
-.tour-story .lead{font-size:clamp(1.15rem,1.05rem + .45vw,1.375rem);line-height:1.6}
-.tour-booking{padding-top:0}
+/* spacing: one continuous white page, so trim the stacked section padding */
+.tour-story{padding-block:clamp(2.5rem,5vw,4.5rem) clamp(2rem,3.5vw,3rem)}
+.tour-booking{padding-block:0 clamp(3rem,6vw,5.5rem)}
 .tour-book{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,4rem);align-items:start;
-  border-top:1px solid var(--line);padding-top:clamp(2.5rem,5vw,4rem)}
-.tour-booking .h-section{font-weight:500}
+  border-top:1px solid var(--line);padding-top:clamp(2rem,3.5vw,3rem)}
 .tour-details{list-style:none;margin:0 0 1.8rem;padding:0;border-top:1px solid var(--line)}
-.tour-details li{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:1.05rem 0;border-bottom:1px solid var(--line);font-size:clamp(1rem,.95rem + .25vw,1.125rem);line-height:1.5;color:var(--ink)}
-.tour-details span{font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--sea-deep);padding-top:.15rem}
-.tour-details b{font-weight:500}
-.tour-details__price b{font-family:var(--font-serif);font-weight:600;font-size:clamp(1.2rem,1.1rem + .4vw,1.4rem);line-height:1.3}
-.tour-booking .btn,#tour-modal .btn{font-size:.85rem;font-weight:600;letter-spacing:.14em;padding:1.2rem 2.2rem}
+.tour-details li{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);color:var(--ink-70)}
+.tour-details span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sea-deep);padding-top:.35rem}
+.tour-details b{font-weight:500;color:var(--ink)}
 @media(max-width:900px){.tour-book{grid-template-columns:1fr}}
-@media(max-width:420px){.tour-details li{grid-template-columns:1fr;gap:.2rem}}
+@media(max-width:420px){.tour-details li{grid-template-columns:1fr;gap:.1rem}}
 
-/* booking modal: sticky header, sentence-case labels, 16px+ inputs */
-#tour-modal .modal__panel{width:min(780px,100%);max-height:92vh;max-height:92dvh;font-weight:400;color:var(--ink)}
+/* booking modal: sticky header so Close stays reachable; students as fieldsets */
+#tour-modal .modal__panel{max-height:92vh;max-height:92dvh}
 #tour-modal .modal__head{position:sticky;top:0;z-index:3;background:var(--paper);align-items:center;padding-block:1.1rem}
-#tour-modal .modal__head h3{font-size:clamp(1.4rem,1.2rem + 1vw,1.85rem);font-weight:500;line-height:1.15}
 #tour-modal fieldset{border:0;margin:0 0 .6rem;padding:0;min-width:0}
 #tour-modal .tour-student{border-top:1px solid var(--line);padding-top:1.4rem}
-#tour-modal .tour-legend{float:left;width:100%;padding:0;margin:0 0 1rem;font-family:var(--font-serif);font-size:1.4rem;font-weight:600;line-height:1.2;color:var(--ink)}
+#tour-modal .tour-legend{float:left;width:100%;padding:0;margin:0 0 1rem;font-family:var(--font-serif);font-size:1.35rem;font-weight:400;line-height:1.2;color:var(--ink)}
 #tour-modal .tour-legend + *{clear:both}
-.tour-form__grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}
-#tour-modal .field{margin-bottom:1.1rem}
+.tour-form__grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4rem}
 #tour-modal .field--full{grid-column:1/-1}
-#tour-modal .field label,#tour-modal .field__label{display:block;text-transform:none;letter-spacing:.005em;font-size:.95rem;font-weight:600;color:var(--ink);margin-bottom:.4rem}
-#tour-modal .field input,#tour-modal .field select,#tour-modal .field textarea{
-  font-size:1.0625rem;font-weight:400;color:var(--ink);background:var(--paper);
-  border:1px solid rgba(21,50,58,.55);padding:.7rem .85rem;min-height:3rem;border-radius:0}
-#tour-modal .field input:focus,#tour-modal .field select:focus,#tour-modal .field textarea:focus{border-color:var(--sea);box-shadow:0 0 0 1px var(--sea)}
-#tour-modal .field textarea{min-height:0;resize:vertical;line-height:1.5}
-#tour-modal .field input::placeholder,#tour-modal .field textarea::placeholder{color:rgba(21,50,58,.6)}
-.unit-row{display:flex;align-items:center;gap:.5rem}
+/* labels in sentence case for readability; inputs keep the site's light underline style */
+#tour-modal .field label,#tour-modal .field__label{display:block;text-transform:none;letter-spacing:.02em;font-size:.9rem;color:var(--sea-deep);margin-bottom:.3rem}
+#tour-modal .field input,#tour-modal .field select,#tour-modal .field textarea{border-bottom-color:var(--ink-40)}
+#tour-modal .field textarea{min-height:0;line-height:1.6}
+.unit-row{display:flex;align-items:center;gap:.6rem}
 .unit-row input{flex:1;min-width:0}
-.unit-row .unit{font-weight:500;color:var(--ink-70);margin-right:.4rem}
-.tour-estimate{clear:both;margin:0 0 1.2rem;padding:.9rem 1.1rem;background:var(--fog-2);border:1px solid var(--line);color:var(--ink);font-size:1rem}
-.tour-estimate b{font-family:var(--font-serif);font-weight:600;font-size:1.5rem;color:var(--ink)}
-#tour-modal .hint{font-size:.9rem;color:var(--ink-70)}
+.unit-row .unit{color:var(--ink-70);margin-right:.4rem}
+.tour-estimate{clear:both;margin:0 0 1.2rem;padding:.9rem 1.1rem;background:var(--fog-2);border:1px solid var(--line);color:var(--ink-70);font-size:.95rem}
+.tour-estimate b{font-family:var(--font-serif);font-weight:400;font-size:1.35rem;color:var(--ink)}
 [data-tour-confirm]{margin-top:1.4rem}
 .confirm-msg a{color:var(--paper);border-bottom:1px solid rgba(250,247,240,.5)}
 @media(min-width:700px){.tour-form__grid--trip{grid-template-columns:repeat(3,1fr)}}
