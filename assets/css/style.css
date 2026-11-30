@@ -93,14 +93,14 @@ p{margin:0 0 1.15em}
 .h-display{
   font-family:var(--font-serif);
   font-weight:400;
-  font-size:clamp(2.9rem,7.5vw,6.6rem);
+  font-size:clamp(2.5rem,1.6rem + 5.5vw,6.6rem);
   line-height:.98;
   letter-spacing:-.015em;
 }
 .h-section{
   font-family:var(--font-serif);
   font-weight:400;
-  font-size:clamp(2.1rem,4.4vw,3.5rem);
+  font-size:clamp(1.75rem,1rem + 3vw,3.5rem);
   line-height:1.04;
   letter-spacing:-.01em;
 }
@@ -117,13 +117,14 @@ p{margin:0 0 1.15em}
   color:var(--ink-70);
 }
 em,.i{font-style:italic}
+.h-display,.h-section,.h-sub,h1,h2,h3{text-wrap:balance}
 .mark-serif-i{font-family:var(--font-serif);font-style:italic;font-weight:400}
 
 /* ---------- layout ---------- */
 .container{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
 .container--tight{max-width:var(--wrap-tight)}
-.section{padding-block:clamp(4.5rem,9vw,9rem)}
-.section--tight{padding-block:clamp(3rem,6vw,5.5rem)}
+.section{padding-block:clamp(3rem,9vw,9rem)}
+.section--tight{padding-block:clamp(2.25rem,6vw,5.5rem)}
 .section--ink{background:#0A0A0A;color:var(--paper)}
 .section--paper{background:var(--paper)}
 .section--fog2{background:var(--fog-2)}
@@ -244,19 +245,20 @@ body.header-solid .site-header .icon-btn{color:var(--ink)}
 .nav-overlay{
   position:fixed;inset:0;z-index:130;background:#0A0A0A;color:var(--paper);
   transform:translateY(-100%);transition:transform .7s var(--e);
-  display:flex;flex-direction:column;padding:var(--gutter);
-  visibility:hidden;overflow-y:auto;overscroll-behavior:contain;
+  display:block;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;
+  height:100vh;height:100dvh;
+  padding:max(1.1rem,env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right)) max(1.6rem,env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left));
 }
 .nav-overlay.open{transform:translateY(0);visibility:visible}
-.nav-overlay__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(1.5rem,5vh,2.75rem)}
-.nav-overlay__close{background:none;border:0;color:inherit;font-size:2rem;line-height:1;padding:.2rem .5rem}
-.nav-overlay__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.2rem}
+.nav-overlay__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.75rem}
+.nav-overlay__close{background:none;border:0;color:inherit;font-size:2rem;line-height:1;width:2.75rem;height:2.75rem;margin-right:-.6rem}
+.nav-overlay__list{list-style:none;margin:0;padding:0}
 .nav-overlay__list a{
-  font-family:var(--font-serif);font-size:clamp(2rem,9vw,3.2rem);font-weight:400;
-  line-height:1.15;display:inline-block;transition:color .3s,transform .4s var(--e);
+  font-family:var(--font-serif);font-size:clamp(1.6rem,7vw,2.6rem);font-weight:400;
+  line-height:1.2;display:inline-block;padding:.22rem 0;transition:color .3s,transform .4s var(--e);
 }
 .nav-overlay__list a:hover{color:var(--sand)}
-.nav-overlay__foot{margin-top:auto;padding-top:2rem;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;
+.nav-overlay__foot{margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid rgba(250,247,240,.15);display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;
   font-size:.8rem;letter-spacing:.05em;color:rgba(250,247,240,.7)}
 .nav-overlay__foot a{border-bottom:1px solid rgba(250,247,240,.3)}
 
@@ -396,21 +398,22 @@ body.header-solid .site-header .icon-btn{color:var(--ink)}
 /* =====================================================================
    BOOKING MODAL
    ===================================================================== */
-.modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:1.2rem}
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:clamp(.6rem,2.5vw,1.2rem)}
 .modal.open{display:flex}
 .modal__scrim{position:absolute;inset:0;background:rgba(9,26,31,.55);backdrop-filter:blur(4px);opacity:0;transition:opacity .5s}
 .modal.open .modal__scrim{opacity:1}
 .modal__panel{
   position:relative;z-index:2;background:var(--paper);color:var(--ink);
-  width:min(880px,100%);max-height:92vh;overflow:auto;
+  width:min(880px,100%);max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;
   transform:translateY(24px) scale(.98);opacity:0;transition:transform .6s var(--e),opacity .5s var(--e)}
 .modal.open .modal__panel{transform:none;opacity:1}
-.modal__head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;
-  padding:1.6rem clamp(1.4rem,3vw,2.4rem);border-bottom:1px solid var(--line)}
+.modal__head{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:clamp(1rem,2.5vw,1.6rem) clamp(1.1rem,3vw,2.4rem);border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:3;background:var(--paper)}
 .modal__head h3{font-family:var(--font-serif);font-size:1.5rem;font-weight:400}
 .modal__close{background:none;border:1px solid var(--line);width:2.4rem;height:2.4rem;border-radius:999px;font-size:1.1rem;line-height:1;color:var(--ink);flex:none;transition:background .3s,color .3s}
 .modal__close:hover{background:var(--ink);color:var(--paper)}
-.modal__body{padding:clamp(1.4rem,3vw,2.4rem)}
+.modal__body{padding:clamp(1.1rem,3vw,2.4rem)}
 
 .booking-grid{display:grid;grid-template-columns:1fr .9fr;gap:clamp(1.5rem,3vw,2.6rem)}
 .field-label{display:block;text-transform:uppercase;letter-spacing:.2em;font-size:.68rem;color:var(--sea-deep);margin-bottom:.9rem}
@@ -644,7 +647,7 @@ body.header-solid .site-header .icon-btn{color:var(--ink)}
 .acuity-embed{background:var(--paper);border:1px solid var(--line)}
 .acuity-embed iframe{display:block;width:100%;min-height:820px;border:0}
 /* Acuity scheduler popup */
-.modal__panel--sched{width:min(880px,100%);height:min(900px,90vh);max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.modal__panel--sched{width:min(880px,100%);height:min(900px,90vh);height:min(900px,92dvh);max-height:92dvh;display:flex;flex-direction:column;overflow:hidden}
 .modal__body--sched{flex:1;padding:0;overflow:hidden;background:var(--paper)}
 .modal__body--sched iframe{width:100%;height:100%;border:0;display:block}
 /* Booking + payment now handled by Acuity; hide the old cart icon & drawer */
@@ -678,9 +681,7 @@ body.header-solid .site-header .icon-btn{color:var(--ink)}
 @media(max-width:900px){.tour-book{grid-template-columns:1fr}}
 @media(max-width:420px){.tour-details li{grid-template-columns:1fr;gap:.1rem}}
 
-/* booking modal: sticky header so Close stays reachable; students as fieldsets */
-#tour-modal .modal__panel{max-height:92vh;max-height:92dvh}
-#tour-modal .modal__head{position:sticky;top:0;z-index:3;background:var(--paper);align-items:center;padding-block:1.1rem}
+/* booking modal: students as fieldsets */
 #tour-modal fieldset{border:0;margin:0 0 .6rem;padding:0;min-width:0}
 #tour-modal .tour-student{border-top:1px solid var(--line);padding-top:1.4rem}
 #tour-modal .tour-legend{float:left;width:100%;padding:0;margin:0 0 1rem;font-family:var(--font-serif);font-size:1.35rem;font-weight:400;line-height:1.2;color:var(--ink)}
