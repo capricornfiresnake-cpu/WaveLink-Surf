@@ -11,9 +11,9 @@ const Stripe = require("stripe");
 
 // amounts are in cents (USD)
 const PRICES = {
-  private: { name: "Private Lesson",      amount: 12500, min: 1, max: 1 },
-  semi:    { name: "Semi-Private Lesson", amount: 9800,  min: 2, max: 2 },
-  group:   { name: "Group Lesson",        amount: 8000,  min: 3, max: 8 }
+  private: { name: "Private Lesson",      amount: 15000, min: 1, max: 1 },
+  semi:    { name: "Semi-Private Lesson", amount: 11500, min: 2, max: 2 },
+  group:   { name: "Group Lesson",        amount: 9000,  min: 3, max: 8 }
 };
 
 module.exports = async (req, res) => {

@@ -1,12 +1,12 @@
 /* =====================================================================
    WAVELINK — Group Lesson booking (custom request flow)
-   Group only: pick date + time + number of surfers (min 3, $80 each),
+   Group only: pick date + time + number of surfers (min 3, $90 each),
    then send a booking request by email. Ari confirms and sends a
    payment link. Private/Semi use the Acuity popup instead.
    ===================================================================== */
 (function () {
   "use strict";
-  var PRICE = 80, MIN = 3, MAX = 8;
+  var PRICE = 90, MIN = 3, MAX = 8;
   var SLOTS = ["7:00 AM", "9:00 AM", "11:00 AM", "1:00 PM", "3:00 PM", "5:00 PM"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 

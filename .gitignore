@@ -15,3 +15,7 @@ node_modules
 
 # personal, not part of the website
 email/
+
+# raw source photo + unrelated media
+/yew.JPG
+/*.mpg

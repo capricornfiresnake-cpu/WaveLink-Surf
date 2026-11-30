@@ -21,30 +21,30 @@ Do these in order; each unlocks the next.
 Acuity → **Availability / Appointment Types → New Type of Service**. Make three:
 | Name              | Duration | Price | Notes                          |
 |-------------------|----------|-------|--------------------------------|
-| Private Lesson    | 1h 30m   | $125  | 1 client                       |
-| Semi-Private Lesson | 1h 30m | $98   | price is per surfer (2 total)  |
-| Group Lesson      | 1h 30m   | $80   | price per person, 3+ clients   |
+| Private Lesson    | 1h 30m   | $150  | 1 client                       |
+| Semi-Private Lesson | 1h 30m | $115  | per surfer ($230 for the pair) |
+| Group Lesson      | 1h 30m   | $90   | per surfer, 3+ surfers         |
 
 ### 3a. Set up the Group Lesson as a group class (per-person price + quantity)
 A normal appointment type has no "number of people" selector. To let clients
-pick 3+ surfers at $80 each, the Group Lesson must be a **group class**:
+pick 3+ surfers at $90 each, the Group Lesson must be a **group class**:
 
 1. Acuity → **Appointment Types → + New Type of Service** (or edit Group Lesson).
 2. Choose the option that makes it a **class / group** ("multiple clients can book
-   the same time"). Set: Name = Group Lesson · Duration = 1h 30m · **Price = $80
+   the same time"). Set: Name = Group Lesson · Duration = 1h 30m · **Price = $90
    (per person)**.
 3. Set **minimum group size = 3** and a **maximum** (e.g., 6). Acuity enforces the
    minimum, so nobody can book a group of 1–2.
 4. Turn on the quantity selector: **Scheduling Page settings → check "Classes:
    Allow clients to book multiple spots."** This adds the +/– (Quantity) so one
-   person can book 3, 4, 5… surfers and it charges $80 each ($240 for 3, $320 for
+   person can book 3, 4, 5… surfers and it charges $90 each ($270 for 3, $360 for
    4, and so on).
 5. Add the **class times** you want to offer groups (classes appear at set times,
    and the page shows how many spots are left).
 
 Note: classes are open-enrollment by default — another party could join the same
 class time up to your maximum. If you'd rather each group booking be private to one
-party, use a regular appointment at a $240 base + an "$80 extra surfer" add-on
+party, use a regular appointment at a $270 base + a "$90 extra surfer" add-on
 instead.
 
 ### 4. Set your availability

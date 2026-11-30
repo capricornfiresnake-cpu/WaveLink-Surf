@@ -5,7 +5,7 @@ accounts and plug in your keys — no coding required.
 
 ## What's already built for you
 - `api/create-checkout-session.js` — creates the Stripe payment page. Prices
-  live **here on the server** (Private $125, Semi-Private $98, Group $80), so
+  live **here on the server** (Private $150, Semi-Private $115, Group $90), so
   they can't be tampered with from the browser.
 - `api/webhook.js` — (optional) confirms a payment truly succeeded.
 - `checkout.html` + `assets/js/checkout.js` — "Continue to Secure Payment"
