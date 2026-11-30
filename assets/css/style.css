@@ -660,6 +660,10 @@ body.header-solid .site-header .icon-btn{color:var(--ink)}
 .tour-details li{padding:1rem 0;border-bottom:1px solid var(--line);color:var(--ink-70)}
 .tour-details b{font-weight:500;color:var(--ink)}
 .tour-form__grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4rem}
+.tour-estimate{margin:0 0 1rem;padding:.9rem 1.1rem;background:var(--fog-2);border:1px solid var(--line);color:var(--ink-70);font-size:.95rem}
+.tour-estimate b{font-family:var(--font-serif);font-weight:400;font-size:1.35rem;color:var(--ink)}
+[data-tour-confirm]{margin-top:1.4rem}
+.confirm-msg a{color:var(--paper);border-bottom:1px solid rgba(250,247,240,.5)}
 @media(max-width:900px){.tour-book{grid-template-columns:1fr}}
 @media(max-width:560px){.tour-form__grid{grid-template-columns:1fr}}
 

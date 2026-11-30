@@ -127,26 +127,39 @@
       <form id="tour-form">
         <div class="tour-form__grid">
           <div class="field"><label for="t-name">Name</label><input id="t-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="t-phone">Phone (optional)</label><input id="t-phone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you"></div>
+          <div class="field"><label for="t-guests">Number of guests</label>
+            <select id="t-guests" name="guests" required>
+              <option value="">Select guests</option>
+              <option value="1">1 guest</option>
+              <option value="2">2 guests</option>
+              <option value="3">3 guests</option>
+              <option value="4">4 guests</option>
+              <option value="5">5 guests</option>
+            </select></div>
+          <div class="field"><label for="t-date">Preferred date</label><input id="t-date" name="date" type="date" required></div>
           <div class="field"><label for="t-age">Age</label><input id="t-age" name="age" type="number" inputmode="numeric" min="5" max="99" required></div>
+          <div class="field"><label for="t-level">Surfing level</label>
+            <select id="t-level" name="level" required>
+              <option value="">Select your level</option>
+              <option>Never surfed</option>
+              <option>Beginner (a few sessions)</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select></div>
           <div class="field"><label for="t-height">Height</label><input id="t-height" name="height" type="text" placeholder="e.g. 5'8&quot;" required></div>
           <div class="field"><label for="t-weight">Weight</label><input id="t-weight" name="weight" type="text" placeholder="e.g. 150 lb" required></div>
         </div>
         <div class="field"><label for="t-goals">Your goals</label><textarea id="t-goals" name="goals" placeholder="What would you love to get out of your tour?" required></textarea></div>
-        <div class="field"><label for="t-level">Surfing level</label>
-          <select id="t-level" name="level" required>
-            <option value="">Select your level</option>
-            <option>Never surfed</option>
-            <option>Beginner (a few sessions)</option>
-            <option>Intermediate</option>
-            <option>Advanced</option>
-          </select></div>
-        <div class="field"><label for="t-comments">Any additional comments (optional)</label><textarea id="t-comments" name="comments" placeholder="Group size, preferred dates, pickup area, anything else."></textarea></div>
+        <div class="field"><label for="t-comments">Any additional comments (optional)</label><textarea id="t-comments" name="comments" placeholder="Pickup area, or anything else you'd like us to know."></textarea></div>
+        <p class="tour-estimate" data-tour-estimate aria-live="polite">Select the number of guests to see your estimated total.</p>
         <button type="submit" class="btn btn--primary btn--block">Send Tour Request <span class="arw">&rarr;</span></button>
         <p class="hint">$225 for the first guest, $100 for each additional guest, up to 5 guests.</p>
       </form>
-      <div class="confirm-msg" data-tour-confirm role="status">
-        <h3 class="serif" style="font-size:1.4rem;margin:0 0 .4rem">Almost done</h3>
-        <p style="margin:0;color:rgba(250,247,240,.85)">Your email app opened with your Coastal Surf Tour request ready to go. Press Send there to submit it, and we'll reply to confirm your date and total. Prefer to talk? Call <a href="tel:+18582614815" style="border-bottom:1px solid rgba(250,247,240,.5)">858 261 4815</a>.</p>
+      <div class="confirm-msg" data-tour-confirm role="status" tabindex="-1">
+        <h3 class="serif" style="font-size:1.4rem;margin:0 0 .4rem">One more step: press Send</h3>
+        <p style="margin:0 0 .8rem;color:rgba(250,247,240,.85)">Your email app should now show your Coastal Surf Tour request. Press Send there to submit it, and we'll reply to confirm your date and total.</p>
+        <p style="margin:0;color:rgba(250,247,240,.85)">Email app didn't open? Your details are still filled in above. <a data-tour-mailto href="#">Open the email draft again</a>, or email <a href="mailto:ariengel22@icloud.com">ariengel22@icloud.com</a> or call <a href="tel:+18582614815">858 261 4815</a>.</p>
       </div>
     </div>
   </div>
@@ -154,13 +167,37 @@
 
 <script src="assets/js/main.js"></script>
 <script>
-  /* Coastal Surf Tour request: open the form, validate, hand off to email */
+  /* Coastal Surf Tour request: estimate the total, validate, hand off to email */
   (function () {
+    var FIRST_GUEST = 225, EXTRA_GUEST = 100;
+    function tourTotal(guests) { return FIRST_GUEST + EXTRA_GUEST * (guests - 1); }
+    function guestsLabel(n) { return n + (n === 1 ? " guest" : " guests"); }
+    function isoToday() {
+      var t = new Date();
+      return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+    }
+    function prettyDate(iso) {
+      var p = iso.split("-");
+      return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+    }
+
     var modal = document.getElementById("tour-modal");
     var form = document.getElementById("tour-form");
     var done = modal.querySelector("[data-tour-confirm]");
+    var again = done.querySelector("[data-tour-mailto]");
+    var estimate = form.querySelector("[data-tour-estimate]");
+    var guests = document.getElementById("t-guests");
+
+    function showEstimate() {
+      var n = parseInt(guests.value, 10);
+      estimate.innerHTML = n
+        ? "Estimated total: <b>$" + tourTotal(n) + "</b> for " + guestsLabel(n)
+        : "Select the number of guests to see your estimated total.";
+    }
+    guests.addEventListener("change", showEstimate);
+
     function openModal() {
-      form.hidden = false; done.classList.remove("show");
+      document.getElementById("t-date").min = isoToday();
       modal.classList.add("open"); document.body.style.overflow = "hidden";
       document.getElementById("t-name").focus();
     }
@@ -175,20 +212,29 @@
       if (blank) { blank.value = ""; form.reportValidity(); return; }
       var d = new FormData(form);
       function v(k) { return String(d.get(k) || "").trim(); }
+      var n = parseInt(v("guests"), 10);
+      var when = prettyDate(v("date"));
+      var breakdown = n === 1 ? "$225 for the first guest" : "$225 first guest + " + (n - 1) + " x $100 additional";
+      var subject = "Coastal Surf Tour request — " + v("name") + " (" + guestsLabel(n) + ", " + when + ")";
       var body =
         "New COASTAL SURF TOUR request from the Wavelink website\n" +
         "----------------------------------------\n\n" +
-        "Name:    " + v("name") + "\n" +
+        "Name:            " + v("name") + "\n" +
+        "Phone:           " + (v("phone") || "Not provided") + "\n" +
+        "Guests:          " + n + "\n" +
+        "Preferred date:  " + when + "\n" +
+        "Estimated total: $" + tourTotal(n) + " (" + breakdown + ")\n\n" +
         "Age:     " + v("age") + "\n" +
         "Height:  " + v("height") + "\n" +
         "Weight:  " + v("weight") + "\n" +
         "Level:   " + v("level") + "\n\n" +
         "Goals:\n" + v("goals") + "\n\n" +
         "Additional comments:\n" + (v("comments") || "None") + "\n";
-      window.location.href = "mailto:ariengel22@icloud.com" +
-        "?subject=" + encodeURIComponent("Coastal Surf Tour request — " + v("name")) +
-        "&body=" + encodeURIComponent(body);
-      form.hidden = true; done.classList.add("show");
+      var href = "mailto:ariengel22@icloud.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      again.href = href;
+      done.classList.add("show");
+      done.scrollIntoView({ block: "nearest" });
+      window.location.href = href;
     });
   })();
 </script>
