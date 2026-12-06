@@ -124,7 +124,7 @@
       "Total:  " + money(PRICE * state.surfers) + "\n\n" +
       "Please confirm availability and send a payment link.\n";
 
-    window.location.href = "mailto:ariengel22@icloud.com" +
+    window.location.href = "mailto:ariengel7@gmail.com" +
       "?subject=" + encodeURIComponent("Group Lesson request — " + name) +
       "&body=" + encodeURIComponent(body);
 

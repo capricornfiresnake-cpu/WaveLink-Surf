@@ -64,7 +64,7 @@
         "Total: " + money(window.WLCart.total()) + "\n\n" +
         "Notes: " + notes + "\n";
 
-      window.location.href = "mailto:ariengel22@icloud.com" +
+      window.location.href = "mailto:ariengel7@gmail.com" +
         "?subject=" + encodeURIComponent("Booking request — " + name) +
         "&body=" + encodeURIComponent(body);
 
