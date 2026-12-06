@@ -1,3 +1,5 @@
 # Repo-only files that must not be served on wavelinksurf.com
 _archive
 CLAUDE.md
+ACUITY-SETUP.md
+STRIPE-SETUP.md
