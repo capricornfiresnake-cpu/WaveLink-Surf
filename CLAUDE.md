@@ -27,6 +27,15 @@ To restore it:
 6. Optional: in `faq.html` under "How long is each lesson?", re-add "Our Coastal Surf Tours run about 3.5 hours, door to door." with a link to `tours.html`.
 7. Check the booking form shows one section per guest and the totals ($225 / $325 / $425 / $525 / $625), then push.
 
+## Private lessons: Whop payment, Ari schedules (since 2026-12-17)
+
+On `book.html`, the Private Lesson "Book Now" opens a choice popup (`#private-modal`) instead of Acuity. Each option links to its Whop product page:
+
+- Single Private Lesson, $150: https://whop.com/wavelinksurf-com/private-lesson-e5/
+- 5-Pack Private Lessons, $700 ($140 per lesson): https://whop.com/wavelinksurf-com/5-pack-surf-lesson/
+
+Whop only takes payment. After payment, Ari contacts the customer to schedule, and coordinates all five dates for the 5-pack; the popup tells customers this. We plan to add Calendly scheduling later. Semi-Private still books through Acuity. The homepage Private Lesson card still opens Acuity.
+
 ## Contact details
 
 Phone 858-281-9936 (`tel:+18582819936`). Email ariengel7@gmail.com. Booking requests from the site go to that address through `mailto:` links in `assets/js/group-booking.js`, `assets/js/checkout.js` and the archived tour page.
