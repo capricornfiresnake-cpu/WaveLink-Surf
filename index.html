@@ -132,7 +132,7 @@
           <p class="lesson__meta">1.5 hours · 1 surfer · 1 instructor</p>
           <p class="lesson__price"><b>$150</b> <span>per surfer</span></p>
           <p class="lesson__blurb">All eyes on you. Focused, one-on-one coaching that gets you further, faster.</p>
-          <div class="lesson__foot"><button type="button" class="btn btn--ghost btn--block" data-acuity="https://app.acuityscheduling.com/schedule.php?owner=40083208">Book Now</button></div>
+          <div class="lesson__foot"><button type="button" class="btn btn--ghost btn--block" data-private-book aria-haspopup="dialog" aria-controls="private-modal">Book Now</button></div>
         </div>
       </article>
       <article class="lesson reveal" data-d="2">
@@ -306,6 +306,32 @@
   </div>
 </div>
 
+<!-- PRIVATE LESSON OPTIONS (each option goes to its own Whop checkout) -->
+<div class="modal" id="private-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="private-title">
+  <div class="modal__scrim" data-p-close></div>
+  <div class="modal__panel modal__panel--choice">
+    <div class="modal__head">
+      <h3 id="private-title">Private Lesson</h3>
+      <button class="modal__close" data-p-close aria-label="Close">&times;</button>
+    </div>
+    <div class="modal__body">
+      <p class="choice-intro">Choose a single lesson or save with a 5-pack.</p>
+      <ul class="choice-list">
+        <li><a class="choice" href="https://whop.com/wavelinksurf-com/private-lesson-e5/">
+          <span class="choice__text"><span class="choice__name">Single Private Lesson</span><span class="choice__meta">1.5 hours · 1 surfer · 1 instructor</span></span>
+          <span class="choice__price"><b>$150</b><span class="arw" aria-hidden="true">&rarr;</span></span>
+        </a></li>
+        <li><a class="choice" href="https://whop.com/wavelinksurf-com/5-pack-surf-lesson/">
+          <span class="choice__text"><span class="choice__name">5-Pack Private Lessons</span><span class="choice__meta">Five 1.5-hour private lessons · $140 per lesson</span></span>
+          <span class="choice__price"><b>$700</b><span class="arw" aria-hidden="true">&rarr;</span></span>
+        </a></li>
+      </ul>
+      <p class="choice-after">After payment, Ari will contact you to schedule your lesson. For the 5-pack, Ari will coordinate your lesson dates with you.</p>
+      <p class="hint">You&#39;ll finish payment securely on Whop.</p>
+    </div>
+  </div>
+</div>
+
 <!-- GROUP BOOKING MODAL (custom request flow — group lessons only) -->
 <div class="modal" id="group-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Book a group lesson">
   <div class="modal__scrim" data-g-close></div>
@@ -363,6 +389,7 @@
 
 <script src="assets/js/main.js"></script>
 <script src="assets/js/group-booking.js"></script>
+<script src="assets/js/private-booking.js"></script>
 <script>
   /* Book Now opens the Acuity scheduler in a popup, loaded to that lesson */
   (function () {

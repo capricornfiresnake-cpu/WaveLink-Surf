@@ -29,12 +29,12 @@ To restore it:
 
 ## Private lessons: Whop payment, Ari schedules (since 2026-12-17)
 
-On `book.html`, the Private Lesson "Book Now" opens a choice popup (`#private-modal`) instead of Acuity. Each option links to its Whop product page:
+On `book.html` and `index.html`, the Private Lesson "Book Now" opens a choice popup (`#private-modal`) instead of Acuity. The popup markup is in both pages (keep them in step); its script is `assets/js/private-booking.js`. Each option links to its Whop product page:
 
 - Single Private Lesson, $150: https://whop.com/wavelinksurf-com/private-lesson-e5/
 - 5-Pack Private Lessons, $700 ($140 per lesson): https://whop.com/wavelinksurf-com/5-pack-surf-lesson/
 
-Whop only takes payment. After payment, Ari contacts the customer to schedule, and coordinates all five dates for the 5-pack; the popup tells customers this. We plan to add Calendly scheduling later. Semi-Private still books through Acuity. The homepage Private Lesson card still opens Acuity.
+Whop only takes payment. After payment, Ari contacts the customer to schedule, and coordinates all five dates for the 5-pack; the popup tells customers this. We plan to add Calendly scheduling later. Semi-Private still books through Acuity on both pages.
 
 ## Contact details
 
